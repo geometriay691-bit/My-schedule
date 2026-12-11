@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Расписание на неделю</title>
+  <title>Расписание с кабинетами</title>
   <style>
     * {
       box-sizing: border-box;
@@ -54,7 +54,7 @@
     }
 
     .tab-btn.active {
-      background-color: #89b4fa;
+      background-color: #a6e3a1;
       color: #11111b;
     }
 
@@ -77,7 +77,7 @@
       display: flex;
       align-items: center;
       font-size: 13px;
-      padding: 4px 6px;
+      padding: 5px 8px;
       background-color: rgba(49, 50, 68, 0.4);
       border-radius: 8px;
     }
@@ -100,13 +100,15 @@
     }
 
     .lesson-room {
-      color: #89b4fa;
+      color: #a6e3a1;
       font-weight: 700;
-      font-size: 11.5px;
-      background-color: rgba(137, 180, 250, 0.12);
-      padding: 2px 6px;
+      font-size: 12px;
+      background-color: rgba(166, 227, 161, 0.14);
+      padding: 2px 7px;
       border-radius: 6px;
       flex-shrink: 0;
+      min-width: 38px;
+      text-align: center;
     }
   </style>
 </head>
@@ -129,61 +131,61 @@
       1: {
         title: "Понедельник",
         lessons: [
-          { time: "08:00–08:40", subject: "Разговоры о важном", room: "—" },
-          { time: "08:50–09:30", subject: "Русский язык", room: "—" },
-          { time: "09:45–10:25", subject: "Литература", room: "—" },
-          { time: "10:40–11:20", subject: "Иностранный язык", room: "—" },
-          { time: "11:30–12:10", subject: "География", room: "—" },
-          { time: "12:20–13:00", subject: "Труд", room: "—" },
-          { time: "13:10–13:50", subject: "Биология", room: "—" }
+          { time: "08:00–08:40", subject: "Разговоры о важном", room: "211" },
+          { time: "08:50–09:30", subject: "Русский язык", room: "211" },
+          { time: "09:45–10:25", subject: "Литература", room: "211" },
+          { time: "10:40–11:20", subject: "Иностранный язык", room: "303" },
+          { time: "11:30–12:10", subject: "География", room: "309" },
+          { time: "12:20–13:00", subject: "Труд", room: "221" },
+          { time: "13:10–13:50", subject: "Биология", room: "208" }
         ]
       },
       2: {
         title: "Вторник",
         lessons: [
-          { time: "08:00–08:40", subject: "Иностранный язык", room: "—" },
-          { time: "08:50–09:30", subject: "Химия", room: "—" },
-          { time: "09:45–10:25", subject: "Геометрия", room: "—" },
-          { time: "10:40–11:20", subject: "Алгебра", room: "—" },
-          { time: "11:30–12:10", subject: "ОБЗР", room: "—" },
-          { time: "12:20–13:00", subject: "История", room: "—" }
+          { time: "08:00–08:40", subject: "Иностранный язык", room: "303" },
+          { time: "08:50–09:30", subject: "Химия", room: "114" },
+          { time: "09:45–10:25", subject: "Геометрия", room: "205" },
+          { time: "10:40–11:20", subject: "Алгебра", room: "205" },
+          { time: "11:30–12:10", subject: "ОБЗР", room: "334" },
+          { time: "12:20–13:00", subject: "История", room: "333" }
         ]
       },
       3: {
         title: "Среда",
         lessons: [
-          { time: "08:00–08:40", subject: "Химия", room: "—" },
-          { time: "08:50–09:30", subject: "Геометрия", room: "—" },
-          { time: "09:45–10:25", subject: "Алгебра", room: "—" },
-          { time: "10:40–11:20", subject: "География", room: "—" },
-          { time: "11:30–12:10", subject: "Физика", room: "—" },
-          { time: "12:20–13:00", subject: "Русский язык", room: "—" },
-          { time: "13:10–13:50", subject: "История", room: "—" }
+          { time: "08:00–08:40", subject: "Химия", room: "114" },
+          { time: "08:50–09:30", subject: "Геометрия", room: "222" },
+          { time: "09:45–10:25", subject: "Алгебра", room: "222" },
+          { time: "10:40–11:20", subject: "География", room: "309" },
+          { time: "11:30–12:10", subject: "Физика", room: "209" },
+          { time: "12:20–13:00", subject: "Русский язык", room: "211" },
+          { time: "13:10–13:50", subject: "История", room: "211" }
         ]
       },
       4: {
         title: "Четверг",
         lessons: [
-          { time: "08:00–08:40", subject: "История", room: "—" },
-          { time: "08:50–09:30", subject: "Физическая культура", room: "—" },
-          { time: "09:45–10:25", subject: "Музыка", room: "—" },
-          { time: "10:40–11:20", subject: "Алгебра", room: "—" },
-          { time: "11:30–12:10", subject: "Информатика", room: "—" },
-          { time: "12:20–13:00", subject: "Иностранный язык", room: "—" },
-          { time: "13:10–13:50", subject: "Вероятность и статистика", room: "—" },
-          { time: "14:10–14:50", subject: "Россия - мои горизонты", room: "—" }
+          { time: "08:00–08:40", subject: "История", room: "333" },
+          { time: "08:50–09:30", subject: "Физическая культура", room: "С2" },
+          { time: "09:45–10:25", subject: "Музыка", room: "309" },
+          { time: "10:40–11:20", subject: "Алгебра", room: "205" },
+          { time: "11:30–12:10", subject: "Информатика", room: "122" },
+          { time: "12:20–13:00", subject: "Иностранный язык", room: "303" },
+          { time: "13:10–13:50", subject: "Вероятность и статистика", room: "222" },
+          { time: "14:10–14:50", subject: "Россия - мои горизонты", room: "211" }
         ]
       },
       5: {
         title: "Пятница",
         lessons: [
-          { time: "08:00–08:40", subject: "Физика", room: "—" },
-          { time: "08:50–09:30", subject: "Информатика", room: "—" },
-          { time: "09:45–10:25", subject: "Физическая культура", room: "—" },
-          { time: "10:40–11:20", subject: "Русский язык", room: "—" },
-          { time: "11:30–12:10", subject: "Литература", room: "—" },
-          { time: "12:20–13:00", subject: "Биология", room: "—" },
-          { time: "13:10–13:50", subject: "Практикум Труд", room: "—" }
+          { time: "08:00–08:40", subject: "Физика", room: "209" },
+          { time: "08:50–09:30", subject: "Информатика", room: "338" },
+          { time: "09:45–10:25", subject: "Физическая культура", room: "С2" },
+          { time: "10:40–11:20", subject: "Русский язык", room: "211" },
+          { time: "11:30–12:10", subject: "Литература", room: "211" },
+          { time: "12:20–13:00", subject: "Биология", room: "332" },
+          { time: "13:10–13:50", subject: "Практикум Труд", room: "221" }
         ]
       }
     };
@@ -207,7 +209,6 @@
       `).join('');
     }
 
-    // Автовыбор текущего дня (в выходные откроется понедельник)
     const today = new Date().getDay();
     renderDay(today >= 1 && today <= 5 ? today : 1);
   </script>
