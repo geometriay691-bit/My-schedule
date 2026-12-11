@@ -3,71 +3,70 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Мой Дневник</title>
+    <title>Дневник</title>
     <style>
         body {
             font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
             background-color: #121212;
             color: #ffffff;
             margin: 0;
-            padding: 8px;
+            padding: 2px; /* Минимальные отступы по краям */
         }
         .grid-container {
             display: grid;
-            grid-template-columns: 1fr 1fr; /* Два столбика */
-            gap: 10px;
+            grid-template-columns: 1fr 1fr;
+            gap: 4px; /* Маленькое расстояние между столбиками */
         }
         .day-block {
             background-color: #1e1e1e;
-            border-radius: 8px;
-            padding: 8px;
+            border-radius: 4px;
+            padding: 4px; /* Маленькие внутренние отступы */
         }
         .day-title {
-            font-size: 13px;
+            font-size: 9px; /* Очень мелкий заголовок */
             font-weight: bold;
-            margin-bottom: 6px;
-            color: #4CAF50; /* Зеленый акцент */
+            margin-bottom: 2px;
+            color: #4CAF50;
             text-transform: uppercase;
-            letter-spacing: 0.5px;
             border-bottom: 1px solid #333;
-            padding-bottom: 4px;
+            padding-bottom: 1px;
         }
         .lesson {
             display: flex;
             justify-content: space-between;
             align-items: flex-start;
-            padding: 4px 0;
+            padding: 1px 0; /* Почти нет отступов */
             border-bottom: 1px solid #2c2c2c;
-            font-size: 11px;
-            line-height: 1.2;
+            font-size: 8.5px; /* Очень мелкий текст */
+            line-height: 1.0; /* Строки вплотную */
         }
         .lesson:last-child {
             border-bottom: none;
         }
         .info {
             display: flex;
-            gap: 4px;
+            gap: 2px;
             flex: 1;
-            padding-right: 4px;
+            padding-right: 1px;
         }
         .num {
             color: #888;
             font-weight: bold;
             font-style: italic;
-            min-width: 10px;
+            min-width: 6px;
         }
         .time {
             font-weight: bold;
             color: #d0d0d0;
             font-style: italic;
             white-space: nowrap;
-            font-size: 10px;
+            font-size: 7.5px; /* Минимальное время */
         }
         .empty {
             color: #666;
             font-style: italic;
-            font-size: 11px;
-            padding: 4px 0;
+            font-size: 8px;
+            padding: 1px 0;
         }
     </style>
 </head>
@@ -122,8 +121,8 @@
                 { num: 6, subject: "Биология", time: "12:20—13:00" },
                 { num: 7, subject: "ПрактикумТруд", time: "13:10—13:50" }
             ],
-            6: [], // Суббота
-            7: []  // Воскресенье
+            6: [], 
+            7: []  
         };
 
         const daysNames = { 1: "Пн", 2: "Вт", 3: "Ср", 4: "Чт", 5: "Пт", 6: "Сб", 7: "Вс" };
