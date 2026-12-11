@@ -1,164 +1,118 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Дневник</title>
-    <style>
-        body {
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-            background-color: #121212;
-            color: #ffffff;
-            margin: 0;
-            padding: 2px; /* Минимальные отступы по краям */
-        }
-        .grid-container {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 4px; /* Маленькое расстояние между столбиками */
-        }
-        .day-block {
-            background-color: #1e1e1e;
-            border-radius: 4px;
-            padding: 4px; /* Маленькие внутренние отступы */
-        }
-        .day-title {
-            font-size: 9px; /* Очень мелкий заголовок */
-            font-weight: bold;
-            margin-bottom: 2px;
-            color: #4CAF50;
-            text-transform: uppercase;
-            border-bottom: 1px solid #333;
-            padding-bottom: 1px;
-        }
-        .lesson {
-            display: flex;
-            justify-content: space-between;
-            align-items: flex-start;
-            padding: 1px 0; /* Почти нет отступов */
-            border-bottom: 1px solid #2c2c2c;
-            font-size: 8.5px; /* Очень мелкий текст */
-            line-height: 1.0; /* Строки вплотную */
-        }
-        .lesson:last-child {
-            border-bottom: none;
-        }
-        .info {
-            display: flex;
-            gap: 2px;
-            flex: 1;
-            padding-right: 1px;
-        }
-        .num {
-            color: #888;
-            font-weight: bold;
-            font-style: italic;
-            min-width: 6px;
-        }
-        .time {
-            font-weight: bold;
-            color: #d0d0d0;
-            font-style: italic;
-            white-space: nowrap;
-            font-size: 7.5px; /* Минимальное время */
-        }
-        .empty {
-            color: #666;
-            font-style: italic;
-            font-size: 8px;
-            padding: 1px 0;
-        }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Виджет расписания</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: #11111b;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      padding: 16px;
+    }
+
+    .widget {
+      width: 100%;
+      max-width: 340px;
+      background-color: #1e1e2e;
+      border-radius: 20px;
+      padding: 16px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+      color: #cdd6f4;
+    }
+
+    .widget-header {
+      font-size: 16px;
+      font-weight: 700;
+      color: #ffffff;
+      margin-bottom: 12px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid #313244;
+    }
+
+    .lesson-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .lesson-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 14px;
+    }
+
+    .lesson-time {
+      width: 52px;
+      color: #a6adc8;
+      font-weight: 500;
+      font-variant-numeric: tabular-nums;
+      flex-shrink: 0;
+    }
+
+    .lesson-subject {
+      flex-grow: 1;
+      padding: 0 8px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .lesson-room {
+      color: #89b4fa;
+      font-weight: 700;
+      font-size: 13px;
+      background-color: rgba(137, 180, 250, 0.12);
+      padding: 3px 8px;
+      border-radius: 8px;
+      flex-shrink: 0;
+    }
+  </style>
 </head>
 <body>
 
-    <div class="grid-container" id="schedule-container"></div>
+  <div class="widget">
+    <div class="widget-header">Расписание • Пятница</div>
+    <ul class="lesson-list">
+      <li class="lesson-item">
+        <span class="lesson-time">08:30</span>
+        <span class="lesson-subject">Алгебра</span>
+        <span class="lesson-room">каб. 304</span>
+      </li>
+      <li class="lesson-item">
+        <span class="lesson-time">09:25</span>
+        <span class="lesson-subject">Физика</span>
+        <span class="lesson-room">каб. 212</span>
+      </li>
+      <li class="lesson-item">
+        <span class="lesson-time">10:20</span>
+        <span class="lesson-subject">Английский язык</span>
+        <span class="lesson-room">каб. 105</span>
+      </li>
+      <li class="lesson-item">
+        <span class="lesson-time">11:25</span>
+        <span class="lesson-subject">История</span>
+        <span class="lesson-room">каб. 401</span>
+      </li>
+      <li class="lesson-item">
+        <span class="lesson-time">12:20</span>
+        <span class="lesson-subject">Информатика</span>
+        <span class="lesson-room">каб. 208</span>
+      </li>
+    </ul>
+  </div>
 
-    <script>
-        const schedule = {
-            1: [
-                { num: 1, subject: "Разговоры о важном", time: "08:00—08:40" },
-                { num: 2, subject: "Русский язык", time: "08:50—09:30" },
-                { num: 3, subject: "Литература", time: "09:45—10:25" },
-                { num: 4, subject: "Иностранный язык", time: "10:40—11:20" },
-                { num: 5, subject: "География", time: "11:30—12:10" },
-                { num: 6, subject: "Труд", time: "12:20—13:00" },
-                { num: 7, subject: "Биология", time: "13:10—13:50" }
-            ],
-            2: [
-                { num: 1, subject: "Иностранный язык", time: "08:00—08:40" },
-                { num: 2, subject: "Химия", time: "08:50—09:30" },
-                { num: 3, subject: "Геометрия", time: "09:45—10:25" },
-                { num: 4, subject: "Алгебра", time: "10:40—11:20" },
-                { num: 5, subject: "ОБЗР", time: "11:30—12:10" },
-                { num: 6, subject: "История", time: "12:20—13:00" }
-            ],
-            3: [
-                { num: 1, subject: "Химия", time: "08:00—08:40" },
-                { num: 2, subject: "Геометрия", time: "08:50—09:30" },
-                { num: 3, subject: "Алгебра", time: "09:45—10:25" },
-                { num: 4, subject: "География", time: "10:40—11:20" },
-                { num: 5, subject: "Физика", time: "11:30—12:10" },
-                { num: 6, subject: "Русский язык", time: "12:20—13:00" },
-                { num: 7, subject: "История", time: "13:10—13:50" }
-            ],
-            4: [
-                { num: 1, subject: "История", time: "08:00—08:40" },
-                { num: 2, subject: "Физкультура", time: "08:50—09:30" },
-                { num: 3, subject: "Музыка", time: "09:45—10:25" },
-                { num: 4, subject: "Алгебра", time: "10:40—11:20" },
-                { num: 5, subject: "Информатика", time: "11:30—12:10" },
-                { num: 6, subject: "Иностранный язык", time: "12:20—13:00" },
-                { num: 7, subject: "Вероятность и статистика", time: "13:10—13:50" },
-                { num: 8, subject: "Россия - мои горизонты", time: "14:10—14:50" }
-            ],
-            5: [
-                { num: 1, subject: "Физика", time: "08:00—08:40" },
-                { num: 2, subject: "Информатика", time: "08:50—09:30" },
-                { num: 3, subject: "Физкультура", time: "09:45—10:25" },
-                { num: 4, subject: "Русский язык", time: "10:40—11:20" },
-                { num: 5, subject: "Литература", time: "11:30—12:10" },
-                { num: 6, subject: "Биология", time: "12:20—13:00" },
-                { num: 7, subject: "ПрактикумТруд", time: "13:10—13:50" }
-            ],
-            6: [], 
-            7: []  
-        };
-
-        const daysNames = { 1: "Пн", 2: "Вт", 3: "Ср", 4: "Чт", 5: "Пт", 6: "Сб", 7: "Вс" };
-        const container = document.getElementById('schedule-container');
-
-        for (let day = 1; day <= 7; day++) {
-            const dayBlock = document.createElement('div');
-            dayBlock.className = 'day-block';
-
-            const dayTitle = document.createElement('div');
-            dayTitle.className = 'day-title';
-            dayTitle.innerText = daysNames[day];
-            dayBlock.appendChild(dayTitle);
-
-            if (schedule[day].length === 0) {
-                const emptyMsg = document.createElement('div');
-                emptyMsg.className = 'empty';
-                emptyMsg.innerText = "Нет уроков";
-                dayBlock.appendChild(emptyMsg);
-            } else {
-                schedule[day].forEach(lesson => {
-                    const div = document.createElement('div');
-                    div.className = 'lesson';
-                    div.innerHTML = `
-                        <div class="info">
-                            <span class="num">${lesson.num}</span>
-                            <span class="subject">${lesson.subject}</span>
-                        </div>
-                        <span class="time">${lesson.time}</span>
-                    `;
-                    dayBlock.appendChild(div);
-                });
-            }
-            
-            container.appendChild(dayBlock);
-        }
-    </script>
 </body>
 </html>
