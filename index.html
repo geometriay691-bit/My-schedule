@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Мой Дневник</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: #121212;
+            color: #ffffff;
+            margin: 0;
+            padding: 8px;
+        }
+        .grid-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr; /* Два столбика */
+            gap: 10px;
+        }
+        .day-block {
+            background-color: #1e1e1e;
+            border-radius: 8px;
+            padding: 8px;
+        }
+        .day-title {
+            font-size: 13px;
+            font-weight: bold;
+            margin-bottom: 6px;
+            color: #4CAF50; /* Зеленый акцент */
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            border-bottom: 1px solid #333;
+            padding-bottom: 4px;
+        }
+        .lesson {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            padding: 4px 0;
+            border-bottom: 1px solid #2c2c2c;
+            font-size: 11px;
+            line-height: 1.2;
+        }
+        .lesson:last-child {
+            border-bottom: none;
+        }
+        .info {
+            display: flex;
+            gap: 4px;
+            flex: 1;
+            padding-right: 4px;
+        }
+        .num {
+            color: #888;
+            font-weight: bold;
+            font-style: italic;
+            min-width: 10px;
+        }
+        .time {
+            font-weight: bold;
+            color: #d0d0d0;
+            font-style: italic;
+            white-space: nowrap;
+            font-size: 10px;
+        }
+        .empty {
+            color: #666;
+            font-style: italic;
+            font-size: 11px;
+            padding: 4px 0;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="grid-container" id="schedule-container"></div>
+
+    <script>
+        const schedule = {
+            1: [
+                { num: 1, subject: "Разговоры о важном", time: "08:00—08:40" },
+                { num: 2, subject: "Русский язык", time: "08:50—09:30" },
+                { num: 3, subject: "Литература", time: "09:45—10:25" },
+                { num: 4, subject: "Иностранный язык", time: "10:40—11:20" },
+                { num: 5, subject: "География", time: "11:30—12:10" },
+                { num: 6, subject: "Труд", time: "12:20—13:00" },
+                { num: 7, subject: "Биология", time: "13:10—13:50" }
+            ],
+            2: [
+                { num: 1, subject: "Иностранный язык", time: "08:00—08:40" },
+                { num: 2, subject: "Химия", time: "08:50—09:30" },
+                { num: 3, subject: "Геометрия", time: "09:45—10:25" },
+                { num: 4, subject: "Алгебра", time: "10:40—11:20" },
+                { num: 5, subject: "ОБЗР", time: "11:30—12:10" },
+                { num: 6, subject: "История", time: "12:20—13:00" }
+            ],
+            3: [
+                { num: 1, subject: "Химия", time: "08:00—08:40" },
+                { num: 2, subject: "Геометрия", time: "08:50—09:30" },
+                { num: 3, subject: "Алгебра", time: "09:45—10:25" },
+                { num: 4, subject: "География", time: "10:40—11:20" },
+                { num: 5, subject: "Физика", time: "11:30—12:10" },
+                { num: 6, subject: "Русский язык", time: "12:20—13:00" },
+                { num: 7, subject: "История", time: "13:10—13:50" }
+            ],
+            4: [
+                { num: 1, subject: "История", time: "08:00—08:40" },
+                { num: 2, subject: "Физкультура", time: "08:50—09:30" },
+                { num: 3, subject: "Музыка", time: "09:45—10:25" },
+                { num: 4, subject: "Алгебра", time: "10:40—11:20" },
+                { num: 5, subject: "Информатика", time: "11:30—12:10" },
+                { num: 6, subject: "Иностранный язык", time: "12:20—13:00" },
+                { num: 7, subject: "Вероятность и статистика", time: "13:10—13:50" },
+                { num: 8, subject: "Россия - мои горизонты", time: "14:10—14:50" }
+            ],
+            5: [
+                { num: 1, subject: "Физика", time: "08:00—08:40" },
+                { num: 2, subject: "Информатика", time: "08:50—09:30" },
+                { num: 3, subject: "Физкультура", time: "09:45—10:25" },
+                { num: 4, subject: "Русский язык", time: "10:40—11:20" },
+                { num: 5, subject: "Литература", time: "11:30—12:10" },
+                { num: 6, subject: "Биология", time: "12:20—13:00" },
+                { num: 7, subject: "ПрактикумТруд", time: "13:10—13:50" }
+            ],
+            6: [], // Суббота
+            7: []  // Воскресенье
+        };
+
+        const daysNames = { 1: "Пн", 2: "Вт", 3: "Ср", 4: "Чт", 5: "Пт", 6: "Сб", 7: "Вс" };
+        const container = document.getElementById('schedule-container');
+
+        for (let day = 1; day <= 7; day++) {
+            const dayBlock = document.createElement('div');
+            dayBlock.className = 'day-block';
+
+            const dayTitle = document.createElement('div');
+            dayTitle.className = 'day-title';
+            dayTitle.innerText = daysNames[day];
+            dayBlock.appendChild(dayTitle);
+
+            if (schedule[day].length === 0) {
+                const emptyMsg = document.createElement('div');
+                emptyMsg.className = 'empty';
+                emptyMsg.innerText = "Нет уроков";
+                dayBlock.appendChild(emptyMsg);
+            } else {
+                schedule[day].forEach(lesson => {
+                    const div = document.createElement('div');
+                    div.className = 'lesson';
+                    div.innerHTML = `
+                        <div class="info">
+                            <span class="num">${lesson.num}</span>
+                            <span class="subject">${lesson.subject}</span>
+                        </div>
+                        <span class="time">${lesson.time}</span>
+                    `;
+                    dayBlock.appendChild(div);
+                });
+            }
+            
+            container.appendChild(dayBlock);
+        }
+    </script>
+</body>
+</html>
