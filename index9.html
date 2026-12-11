@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Виджет расписания</title>
+  <title>Расписание на неделю</title>
   <style>
     * {
       box-sizing: border-box;
@@ -18,45 +18,74 @@
       justify-content: center;
       align-items: center;
       min-height: 100vh;
-      padding: 16px;
+      padding: 12px;
     }
 
     .widget {
       width: 100%;
-      max-width: 340px;
+      max-width: 360px;
       background-color: #1e1e2e;
-      border-radius: 20px;
-      padding: 16px;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+      border-radius: 18px;
+      padding: 14px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
       color: #cdd6f4;
     }
 
-    .widget-header {
-      font-size: 16px;
+    .tabs {
+      display: flex;
+      gap: 4px;
+      margin-bottom: 12px;
+      background-color: #181825;
+      padding: 4px;
+      border-radius: 12px;
+    }
+
+    .tab-btn {
+      flex: 1;
+      background: transparent;
+      border: none;
+      color: #a6adc8;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 6px 0;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .tab-btn.active {
+      background-color: #89b4fa;
+      color: #11111b;
+    }
+
+    .day-title {
+      font-size: 14px;
       font-weight: 700;
       color: #ffffff;
-      margin-bottom: 12px;
-      padding-bottom: 8px;
-      border-bottom: 1px solid #313244;
+      margin-bottom: 10px;
+      padding-left: 2px;
     }
 
     .lesson-list {
       list-style: none;
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 7px;
     }
 
     .lesson-item {
       display: flex;
       align-items: center;
-      justify-content: space-between;
-      font-size: 14px;
+      font-size: 13px;
+      padding: 4px 6px;
+      background-color: rgba(49, 50, 68, 0.4);
+      border-radius: 8px;
     }
 
     .lesson-time {
-      width: 52px;
+      width: 78px;
       color: #a6adc8;
+      font-size: 11.5px;
       font-weight: 500;
       font-variant-numeric: tabular-nums;
       flex-shrink: 0;
@@ -64,7 +93,7 @@
 
     .lesson-subject {
       flex-grow: 1;
-      padding: 0 8px;
+      padding: 0 6px;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
@@ -73,10 +102,10 @@
     .lesson-room {
       color: #89b4fa;
       font-weight: 700;
-      font-size: 13px;
+      font-size: 11.5px;
       background-color: rgba(137, 180, 250, 0.12);
-      padding: 3px 8px;
-      border-radius: 8px;
+      padding: 2px 6px;
+      border-radius: 6px;
       flex-shrink: 0;
     }
   </style>
@@ -84,35 +113,104 @@
 <body>
 
   <div class="widget">
-    <div class="widget-header">Расписание • Пятница</div>
-    <ul class="lesson-list">
-      <li class="lesson-item">
-        <span class="lesson-time">08:30</span>
-        <span class="lesson-subject">Алгебра</span>
-        <span class="lesson-room">каб. 304</span>
-      </li>
-      <li class="lesson-item">
-        <span class="lesson-time">09:25</span>
-        <span class="lesson-subject">Физика</span>
-        <span class="lesson-room">каб. 212</span>
-      </li>
-      <li class="lesson-item">
-        <span class="lesson-time">10:20</span>
-        <span class="lesson-subject">Английский язык</span>
-        <span class="lesson-room">каб. 105</span>
-      </li>
-      <li class="lesson-item">
-        <span class="lesson-time">11:25</span>
-        <span class="lesson-subject">История</span>
-        <span class="lesson-room">каб. 401</span>
-      </li>
-      <li class="lesson-item">
-        <span class="lesson-time">12:20</span>
-        <span class="lesson-subject">Информатика</span>
-        <span class="lesson-room">каб. 208</span>
-      </li>
-    </ul>
+    <div class="tabs">
+      <button class="tab-btn" onclick="renderDay(1)">Пн</button>
+      <button class="tab-btn" onclick="renderDay(2)">Вт</button>
+      <button class="tab-btn" onclick="renderDay(3)">Ср</button>
+      <button class="tab-btn" onclick="renderDay(4)">Чт</button>
+      <button class="tab-btn" onclick="renderDay(5)">Пт</button>
+    </div>
+    <div class="day-title" id="day-title"></div>
+    <ul class="lesson-list" id="lesson-list"></ul>
   </div>
+
+  <script>
+    const schedule = {
+      1: {
+        title: "Понедельник",
+        lessons: [
+          { time: "08:00–08:40", subject: "Разговоры о важном", room: "—" },
+          { time: "08:50–09:30", subject: "Русский язык", room: "—" },
+          { time: "09:45–10:25", subject: "Литература", room: "—" },
+          { time: "10:40–11:20", subject: "Иностранный язык", room: "—" },
+          { time: "11:30–12:10", subject: "География", room: "—" },
+          { time: "12:20–13:00", subject: "Труд", room: "—" },
+          { time: "13:10–13:50", subject: "Биология", room: "—" }
+        ]
+      },
+      2: {
+        title: "Вторник",
+        lessons: [
+          { time: "08:00–08:40", subject: "Иностранный язык", room: "—" },
+          { time: "08:50–09:30", subject: "Химия", room: "—" },
+          { time: "09:45–10:25", subject: "Геометрия", room: "—" },
+          { time: "10:40–11:20", subject: "Алгебра", room: "—" },
+          { time: "11:30–12:10", subject: "ОБЗР", room: "—" },
+          { time: "12:20–13:00", subject: "История", room: "—" }
+        ]
+      },
+      3: {
+        title: "Среда",
+        lessons: [
+          { time: "08:00–08:40", subject: "Химия", room: "—" },
+          { time: "08:50–09:30", subject: "Геометрия", room: "—" },
+          { time: "09:45–10:25", subject: "Алгебра", room: "—" },
+          { time: "10:40–11:20", subject: "География", room: "—" },
+          { time: "11:30–12:10", subject: "Физика", room: "—" },
+          { time: "12:20–13:00", subject: "Русский язык", room: "—" },
+          { time: "13:10–13:50", subject: "История", room: "—" }
+        ]
+      },
+      4: {
+        title: "Четверг",
+        lessons: [
+          { time: "08:00–08:40", subject: "История", room: "—" },
+          { time: "08:50–09:30", subject: "Физическая культура", room: "—" },
+          { time: "09:45–10:25", subject: "Музыка", room: "—" },
+          { time: "10:40–11:20", subject: "Алгебра", room: "—" },
+          { time: "11:30–12:10", subject: "Информатика", room: "—" },
+          { time: "12:20–13:00", subject: "Иностранный язык", room: "—" },
+          { time: "13:10–13:50", subject: "Вероятность и статистика", room: "—" },
+          { time: "14:10–14:50", subject: "Россия - мои горизонты", room: "—" }
+        ]
+      },
+      5: {
+        title: "Пятница",
+        lessons: [
+          { time: "08:00–08:40", subject: "Физика", room: "—" },
+          { time: "08:50–09:30", subject: "Информатика", room: "—" },
+          { time: "09:45–10:25", subject: "Физическая культура", room: "—" },
+          { time: "10:40–11:20", subject: "Русский язык", room: "—" },
+          { time: "11:30–12:10", subject: "Литература", room: "—" },
+          { time: "12:20–13:00", subject: "Биология", room: "—" },
+          { time: "13:10–13:50", subject: "Практикум Труд", room: "—" }
+        ]
+      }
+    };
+
+    function renderDay(dayIndex) {
+      const buttons = document.querySelectorAll('.tab-btn');
+      buttons.forEach((btn, idx) => {
+        btn.classList.toggle('active', idx + 1 === dayIndex);
+      });
+
+      const data = schedule[dayIndex];
+      document.getElementById('day-title').textContent = data.title;
+
+      const list = document.getElementById('lesson-list');
+      list.innerHTML = data.lessons.map(lesson => `
+        <li class="lesson-item">
+          <span class="lesson-time">${lesson.time}</span>
+          <span class="lesson-subject" title="${lesson.subject}">${lesson.subject}</span>
+          <span class="lesson-room">${lesson.room}</span>
+        </li>
+      `).join('');
+    }
+
+    // Автовыбор текущего дня (в выходные откроется понедельник)
+    const today = new Date().getDay();
+    renderDay(today >= 1 && today <= 5 ? today : 1);
+  </script>
 
 </body>
 </html>
